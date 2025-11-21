@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "iflow-mcp_uber-eats-mcp-server"
+version = "1.0.0"
+description = "MCP server for Uber Eats food ordering and menu search"
+authors = [
+    {name = "IFLOW", email = "iflow@alibaba-inc.com"}
+]
+dependencies = [
+    "browser-use",
+    "langchain-anthropic", 
+    "langchain-openai",
+    "python-dotenv",
+    "fastmcp",
+    "mcp[cli]"
+]
+requires-python = ">=3.12"
+
+[project.scripts]
+uber-eats-mcp-server = "server:main"
+
+[project.urls]
+Homepage = "https://github.com/iflow-mcp/uber-eats-mcp-server"
+Repository = "https://github.com/iflow-mcp/uber-eats-mcp-server"
+
+[tool.hatch.build.targets.wheel]
+packages = ["server.py", "browser.py"]
